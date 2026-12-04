@@ -198,6 +198,27 @@
   /* ============ トップ:ファーストビュー ============ */
   function renderHero() {
     const el = $("#hero"); if (!el) return;
+
+    /* ポスター型（1枚絵）のファーストビュー: 画面いっぱいに表示 */
+    if (S.hero.poster) {
+      el.classList.add("is-poster");
+      el.innerHTML = `
+        <div class="hero-stage">
+          <div class="hero-bd" style="background-image:url('${esc(S.hero.posterBd || S.hero.poster)}')" aria-hidden="true"></div>
+          <img class="hero-poster" src="${esc(S.hero.poster)}" alt="${esc(S.hero.posterAlt || "")}"
+               fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-msg">
+          ${S.hero.copyLines.map(l => `<div class="hero-copy-row"><h1 class="hero-copy">${esc(l)}</h1></div>`).join("")}
+          <p class="hero-sub">${nl(S.hero.sub)}</p>
+          ${S.hero.enTagline ? `<p class="hero-en">${esc(S.hero.enTagline)}</p>` : ""}
+        </div>`;
+      el.querySelectorAll(".hero-copy-row").forEach((r, i) => {
+        if (i > 0) { const h = r.querySelector("h1"); const s2 = document.createElement("p"); s2.className = "hero-copy"; s2.innerHTML = h.innerHTML; h.replaceWith(s2); }
+      });
+      return;
+    }
+
     // 写真が入っているスロットだけを採用。1枚しか無い場合は
     // 同じ写真を3通りのカメラワーク(ズーム/パン)で切り替えてリッチに見せる
     const real = S.hero.images.filter(im => im.img);
