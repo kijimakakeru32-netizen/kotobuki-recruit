@@ -47,7 +47,7 @@ window.SITE = {
        画面いっぱいにポスターを表示します。空にするとスライドショーに戻ります */
     poster: "assets/img/fv-poster.jpg",
     posterBd: "assets/img/fv-poster-bd.jpg",   // 背景のぼかし用（本体を差し替えたら一緒に差し替え）
-    posterAlt: "整体師募集｜整体KOTOBUKI 採用エントリー受付中",
+    posterAlt: "整体師募集｜整体KOTOBUKI 専門職経験者 採用強化中",
     // 背景写真は複数登録すると自動で切り替わります（poster未指定のときのみ使用）
     images: [
       { img: "assets/img/fv-01.jpg", label: "FV写真①（施術風景）" },
